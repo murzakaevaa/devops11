@@ -3,8 +3,19 @@ import socketserver
 
 PORT = 8000
 
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     pass
 
-with socketserver.TCPServer(("", PORT), Handler) as httpd:
-    httpd.serve_forever()
+
+class TestMe:
+    def take_five(self):
+        return 4
+
+    def port(self):
+        return PORT
+
+
+if __name__ == "__main__":
+    with socketserver.TCPServer(("", PORT), Handler) as httpd:
+        httpd.serve_forever()
