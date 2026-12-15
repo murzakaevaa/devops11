@@ -4,7 +4,11 @@ import socketserver
 PORT = 8000
 
 
-class TestMe():
+class Handler(http.server.SimpleHTTPRequestHandler):
+    pass
+
+
+class TestMe:
     def take_five(self):
         return 4
 
@@ -12,8 +16,6 @@ class TestMe():
         return PORT
 
 
-if __name__ == '__main__':
-    Handler = http.server.SimpleHTTPRequestHandler
-    with socketserver.TCPServer(("", PORT), Handler) as http:
-        print("serving at port", PORT)
-        http.serve_forever()
+if __name__ == "__main__":
+    with socketserver.TCPServer(("", PORT), Handler) as httpd:
+        httpd.serve_forever()
