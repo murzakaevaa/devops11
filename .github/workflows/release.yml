@@ -26,6 +26,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./server/
+          file: ./server/dockerfile
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/devops-psu:latest
 
