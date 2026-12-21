@@ -37,7 +37,7 @@ jobs:
 
       - name: Insert release date
         run: |
-          sed -i "s/release-date:.*/release-date: \"\$(date +%s)\"/g" ./server-k8s-manifests/devops-psu.yml
+          sed -i "s/release-date:.*/release-date: \"$(date +%s)\"/g" ./server-k8s-manifests/devops-psu.yml
 
       - name: Commit manifest
         run: |
